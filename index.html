@@ -21,6 +21,19 @@ button:disabled{opacity:.5}
 .row{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #2b3531;padding:8px 0;font-size:.9rem}
 #msg{position:fixed;bottom:12px;right:12px;left:12px;max-width:450px;margin:auto;padding:12px;border-radius:10px;background:#eef3f0;color:#111;text-align:center}
 [hidden]{display:none!important}
+
+nav{position:fixed;bottom:0;right:0;left:0;display:flex;background:#141a18;border-top:1px solid #2b3531;z-index:2}
+nav button{background:none;margin:0;border-radius:0;padding:10px 2px;font-size:.8rem;color:#9aaba3}
+nav button.on{color:#4fd1a0;border-top:3px solid #4fd1a0}
+#app{padding-bottom:70px}
+#msg{bottom:70px!important;z-index:3}
+.stat{display:flex;justify-content:space-between;align-items:center}
+.stat b{font-size:1.4rem;color:#4fd1a0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chips button{width:auto;margin:0;padding:8px 14px;background:#2b3531}
+.chips button.on{background:#1f9d6b}
+.svc{border-top:1px solid #2b3531;padding:10px 0}
+.svc button{padding:6px}
 </style>
 </head>
 <body>
@@ -39,38 +52,63 @@ button:disabled{opacity:.5}
 </section>
 
 <div id="app" hidden>
-  <section class="card">
-    <div class="muted">رصيدك</div>
-    <div class="big" id="balance">...</div>
+  <div data-page="home">
+    <section class="card stat"><span>إجمالي الطلبات</span><b id="count">0</b></section>
+    <section class="card stat"><span>رصيدك</span><b id="balance">...</b></section>
+    <section class="card stat"><span>الرصيد المنفق</span><b id="spent">...</b></section>
+    <section class="card"><h2>المنصات</h2><div class="chips" id="homeChips"></div></section>
     <button class="alt" id="refresh">تحديث</button>
-  </section>
+    <button class="alt" id="logout">تسجيل الخروج</button>
+  </div>
 
-  <section class="card">
-    <h2>شحن الرصيد (ليبيانا)</h2>
-    <div>حوّل الرصيد للرقم: <b id="payPhone" dir="ltr">...</b></div>
-    <div class="muted">سعر الدولار: <span id="rate">...</span> دينار رصيد</div>
-    <form id="topupForm">
-      <input id="sender" inputmode="numeric" placeholder="رقمك الذي حوّلت منه" required>
-      <input id="lyd" inputmode="decimal" placeholder="المبلغ المحوّل بالدينار" required>
-      <div class="muted" id="usdPreview"></div>
-      <button>حوّلت، أرسل الطلب</button>
-    </form>
-    <div id="topups"></div>
-  </section>
+  <div data-page="order" hidden>
+    <section class="card">
+      <h2>طلب جديد</h2>
+      <div class="chips" id="chips"></div>
+      <form id="orderForm">
+        <select id="service" required></select>
+        <div class="muted" id="limits"></div>
+        <input id="link" placeholder="رابط الحساب أو المنشور" required dir="ltr">
+        <input id="qty" inputmode="numeric" placeholder="الكمية" required>
+        <div class="muted" id="totalPreview"></div>
+        <button>اطلب الآن</button>
+      </form>
+    </section>
+  </div>
 
-  <section class="card">
-    <h2>طلب خدمة</h2>
-    <form id="orderForm">
-      <select id="service" required></select>
-      <input id="link" placeholder="رابط الحساب أو المنشور" required dir="ltr">
-      <input id="qty" inputmode="numeric" placeholder="الكمية" required>
-      <div class="muted" id="totalPreview"></div>
-      <button>اطلب الآن</button>
-    </form>
-  </section>
+  <div data-page="services" hidden>
+    <section class="card"><h2>الخدمات</h2>
+      <input id="search" placeholder="ابحث عن خدمة">
+      <div id="serviceList"></div>
+    </section>
+  </div>
 
-  <section class="card"><h2>طلباتي</h2><div id="orders"></div></section>
-  <button class="alt" id="logout">تسجيل الخروج</button>
+  <div data-page="orders" hidden>
+    <section class="card"><h2>طلباتي</h2><div id="orders"></div></section>
+  </div>
+
+  <div data-page="topup" hidden>
+    <section class="card">
+      <h2>شحن الرصيد (ليبيانا)</h2>
+      <div>حوّل الرصيد للرقم: <b id="payPhone" dir="ltr">...</b></div>
+      <div class="muted">سعر الدولار: <span id="rate">...</span> دينار رصيد</div>
+      <form id="topupForm">
+        <input id="sender" inputmode="numeric" placeholder="رقمك الذي حوّلت منه" required>
+        <input id="lyd" inputmode="decimal" placeholder="المبلغ المحوّل بالدينار" required>
+        <div class="muted" id="usdPreview"></div>
+        <button>حوّلت، أرسل الطلب</button>
+      </form>
+      <div id="topups"></div>
+    </section>
+  </div>
+
+  <nav>
+    <button data-tab="home" class="on">الرئيسية</button>
+    <button data-tab="services">الخدمات</button>
+    <button data-tab="order">طلب جديد</button>
+    <button data-tab="orders">طلباتي</button>
+    <button data-tab="topup">شحن</button>
+  </nav>
 </div>
 </main>
 <div id="msg" hidden></div>
@@ -111,41 +149,100 @@ function list(id, rows, label) {
   if (!rows.length) $(id).textContent = 'لا يوجد بعد';
 }
 
+let platform = '';
+const money = usd => rate ? (usd * rate).toFixed(2) + ' د.ل' : '$' + Number(usd).toFixed(2);
+const el = (tag, text, cls) => {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+};
+
+function show(page) {
+  document.querySelectorAll('[data-page]').forEach(p => p.hidden = p.dataset.page !== page);
+  document.querySelectorAll('[data-tab]').forEach(t => t.classList.toggle('on', t.dataset.tab === page));
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => show(t.dataset.tab));
+
+function chips() {
+  const names = [...new Set(services.map(s => s.platform))];
+  if (!names.includes(platform)) platform = names[0] || '';
+  for (const id of ['chips', 'homeChips']) {
+    $(id).replaceChildren(...names.map(n => {
+      const c = el('button', n, id === 'chips' && n === platform ? 'on' : '');
+      c.type = 'button';
+      c.onclick = () => { platform = n; chips(); options(); show('order'); };
+      return c;
+    }));
+  }
+}
+
+function options() {
+  const selected = $('service').value;
+  const mine = services.filter(s => s.platform === platform);
+  $('service').replaceChildren(...mine.map(s =>
+    new Option(`${s.service_name} - ${money(s.price_usd)} لكل 1000`, s.id)));
+  if (mine.some(s => String(s.id) === selected)) $('service').value = selected;
+  preview();
+}
+
+function serviceList() {
+  const q = $('search').value.trim().toLowerCase();
+  const rows = services.filter(s => `${s.platform} ${s.service_name}`.toLowerCase().includes(q));
+  $('serviceList').replaceChildren(...rows.map(s => {
+    const box = el('div', '', 'svc');
+    const btn = el('button', 'اطلب');
+    btn.onclick = () => {
+      platform = s.platform; chips(); options();
+      $('service').value = s.id; preview(); show('order');
+    };
+    box.append(el('div', `${s.platform} - ${s.service_name}`),
+      el('div', `${money(s.price_usd)} لكل 1000`, 'muted'), btn);
+    return box;
+  }));
+  if (!rows.length) $('serviceList').textContent = 'لا توجد خدمات';
+}
+$('search').addEventListener('input', serviceList);
+
 async function load() {
   const [w, s, v, o, t] = await Promise.all([
     db.from('wallets').select('balance_usd').maybeSingle(),
     db.from('settings').select('lyd_per_usd,pay_phone').maybeSingle(),
-    db.from('services').select('id,platform,service_name,price_usd').eq('active', true).order('id'),
-    db.from('orders').select('id,quantity,total_usd,status').order('id', {ascending:false}).limit(20),
+    db.from('services').select('*').eq('active', true).order('id'),
+    db.from('orders').select('id,quantity,total_usd,status,services(platform,service_name)', {count:'exact'})
+      .order('id', {ascending:false}).limit(1000),
     db.from('topup_requests').select('id,amount_lyd,amount_usd,status').order('id', {ascending:false}).limit(5)
   ]);
   const failed = [w, s, v, o, t].find(r => r.error);
   if (failed) say(failed.error.message);
 
-  $('balance').textContent = w.data ? '$' + Number(w.data.balance_usd).toFixed(2) : '—';
   rate = s.data && s.data.lyd_per_usd ? Number(s.data.lyd_per_usd) : null;
   $('rate').textContent = rate ?? '—';
   $('payPhone').textContent = s.data?.pay_phone ?? '—';
+  $('balance').textContent = w.data ? money(w.data.balance_usd) : '—';
+
+  const orders = o.data || [];
+  $('count').textContent = o.count ?? orders.length;
+  $('spent').textContent = money(orders.filter(r => r.status !== 'cancelled')
+    .reduce((sum, r) => sum + Number(r.total_usd), 0));
 
   services = v.data || [];
-  const selected = $('service').value;
-  $('service').replaceChildren(...services.map(x =>
-    new Option(`${x.platform} - ${x.service_name} ($${Number(x.price_usd)} لكل 1000)`, x.id)));
-  if (services.some(x => String(x.id) === selected)) $('service').value = selected;
-
-  list('orders', o.data || [], r => `#${r.id} • ${r.quantity} • $${r.total_usd}`);
-  list('topups', t.data || [], r => `#${r.id} • ${r.amount_lyd} د.ل = $${r.amount_usd}`);
-  preview();
+  chips(); options(); serviceList();
+  list('orders', orders, r => `#${r.id} • ${r.services ? r.services.platform + ' ' + r.services.service_name : 'خدمة'} • ${r.quantity} • ${money(r.total_usd)}`);
+  list('topups', t.data || [], r => `#${r.id} • ${r.amount_lyd} د.ل`);
 }
 
 function preview() {
   const lyd = num($('lyd').value);
   $('usdPreview').textContent = rate && lyd > 0
-    ? 'سينزل لك تقريباً: $' + (Math.floor(lyd / rate * 100 + 1e-9) / 100).toFixed(2) : '';
+    ? 'سينزل لك: $' + (Math.floor(lyd / rate * 100 + 1e-9) / 100).toFixed(2) : '';
   const s = services.find(x => String(x.id) === $('service').value);
   const q = num($('qty').value);
+  $('limits').textContent = s && s.min_qty
+    ? `أقل كمية ${s.min_qty} وأكثر كمية ${s.max_qty}` : '';
   $('totalPreview').textContent = s && q > 0
-    ? 'الإجمالي: $' + (Math.ceil(s.price_usd * q / 1000 * 100 - 1e-9) / 100).toFixed(2) : '';
+    ? 'الإجمالي: ' + money(Math.ceil(s.price_usd * q / 1000 * 100 - 1e-9) / 100) : '';
 }
 ['lyd','qty','service'].forEach(id => $(id).addEventListener('input', preview));
 
