@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<title>محمد ستور | Mohammed Store</title>
+<style>
+:root{--bg:#090b10;--panel:#121722;--panel2:#171f2d;--gold:#e7bd69;--gold2:#f6dfa6;--muted:#9ba6b7;--line:#283244;--white:#f7f8fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263044 0,#090b10 55%);color:var(--white);font-family:Tahoma,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 16px}
+.top{border-bottom:1px solid #ffffff12;background:#090b10dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900}.crown{width:43px;height:43px;border:1px solid #cda85d;border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:25px;background:linear-gradient(145deg,#272315,#11151d);box-shadow:0 0 25px #d6aa4930}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:4px}
+.navlinks{display:flex;gap:20px;color:#c3cad5;font-size:13px}.navlinks a:hover{color:var(--gold)}
+.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--gold2),#c79742);color:#17130a;display:inline-flex;justify-content:center;align-items:center;gap:8px}
+.btn.ghost{background:#ffffff08;border:1px solid var(--line);color:var(--white)}
+.hero{padding:62px 0 38px;text-align:center}.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #d5ad5b55;background:#d5ad5b12;color:var(--gold2);border-radius:30px;padding:8px 14px;font-size:12px}
+h1{font-size:clamp(34px,7vw,62px);line-height:1.2;margin:20px 0 12px;font-weight:900}.shine{background:linear-gradient(90deg,#fff1c8,#d4a84e,#fff0c1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:650px;margin:0 auto;color:var(--muted);line-height:1.9;font-size:15px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:25px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px auto 0;max-width:700px}.stat{background:#ffffff08;border:1px solid var(--line);border-radius:15px;padding:15px}.stat b{display:block;color:var(--gold2);font-size:19px}.stat span{font-size:11px;color:var(--muted)}
+.section{padding:32px 0}.heading{text-align:center;margin-bottom:22px}.heading h2{margin:0 0 8px;font-size:26px}.heading p{margin:0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.card{background:linear-gradient(145deg,#171f2d,#10151f);border:1px solid var(--line);border-radius:18px;padding:19px;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#b9904e88}
+.socialicon{width:45px;height:45px;border-radius:14px;background:#ffffff0b;display:grid;place-items:center;font-size:23px;margin-bottom:13px}
+.card h3{margin:0 0 7px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.orderbox{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}
+form{display:grid;gap:12px}label{font-size:12px;color:#cbd2de}input,select,textarea{width:100%;margin-top:7px;padding:13px;border:1px solid #303b50;background:#0b1019;color:white;border-radius:11px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.hint{font-size:11px;color:var(--muted);line-height:1.7}.feature{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid #ffffff10}.feature:last-child{border:0}.check{color:var(--gold);font-size:18px}
+.wallet{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wallet .card{padding:17px}.amount{font-size:24px;color:var(--gold2);font-weight:900;margin-top:10px}
+footer{border-top:1px solid var(--line);padding:26px 0;margin-top:30px;color:var(--muted);font-size:12px;text-align:center}
+.toast{display:none;margin-top:10px;padding:12px;border:1px solid #b9904e66;background:#d5ad5b12;border-radius:10px;color:var(--gold2);font-size:12px;line-height:1.7}
+@media(max-width:760px){.navlinks{display:none}.grid{grid-template-columns:repeat(2,1fr)}.orderbox{grid-template-columns:1fr}.hero{padding-top:43px}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:16px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr 1fr}.brand{font-size:13px}.btn{padding:11px 13px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+ <a class="brand" href="#"><span class="crown">♛</span><span>محمد ستور<small>MOHAMMED STORE</small></span></a>
+ <nav class="navlinks"><a href="#services">الخدمات</a><a href="#order">اطلب الآن</a><a href="#wallet">المحفظة</a><a href="#contact">تواصل معنا</a></nav>
+ <a class="btn ghost" href="#order">ابدأ الطلب ←</a>
+</div></header>
+<main>
+<section class="hero wrap">
+ <span class="pill">✦ وجهتك للخدمات الرقمية</span>
+ <h1>خلّي حضورك أكبر مع<br><span class="shine">محمد ستور</span></h1>
+ <p class="sub">خدمات منصات التواصل الاجتماعي في مكان واحد. اختر الخدمة، أرسل رابط الحساب، وراجع تفاصيل طلبك بسهولة.</p>
+ <div class="actions"><a class="btn" href="#services">استكشف الخدمات</a><a class="btn ghost" href="#wallet">إضافة رصيد</a></div>
+ <div class="stats"><div class="stat"><b>24/7</b><span>استقبال الطلبات</span></div><div class="stat"><b>سهولة</b><span>طلب ومتابعة</span></div><div class="stat"><b>USD</b><span>عرض الأسعار بالدولار</span></div></div>
+</section>
+<section class="section wrap" id="services">
+ <div class="heading"><h2>خدماتنا الرقمية</h2><p>اختر المنصة التي تريدها وابدأ طلبك</p></div>
+ <div class="grid">
+  <article class="card"><div class="socialicon">◎</div><h3>إنستغرام</h3><p>متابعون، إعجابات ومشاهدات.</p></article>
+  <article class="card"><div class="socialicon">♪</div><h3>تيك توك</h3><p>متابعون، إعجابات ومشاهدات.</p></article>
+  <article class="card"><div class="socialicon">f</div><h3>فيسبوك</h3><p>متابعون وتفاعلات للصفحات والمنشورات.</p></article>
+  <article class="card"><div class="socialicon">▶</div><h3>يوتيوب</h3><p>مشاهدات واشتراكات للقنوات.</p></article>
+ </div>
+</section>
+<section class="section wrap" id="order">
+ <div class="heading"><h2>أنشئ طلبك</h2><p>أدخل بيانات الخدمة لمراجعتها قبل الإرسال</p></div>
+ <div class="orderbox">
+  <div class="card">
+   <form id="orderForm">
+    <label>المنصة<select id="platform"><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>YouTube</option></select></label>
+    <label>نوع الخدمة<select id="service"><option>متابعون</option><option>إعجابات</option><option>مشاهدات</option><option>تعليقات</option></select></label>
+    <label>الكمية<input id="quantity" type="number" min="1" step="1" placeholder="مثال: 1000" required></label>
+    <label>رابط الحساب أو المنشور<input id="link" type="url" placeholder="https://..." required></label>
+    <button class="btn" type="submit">مراجعة الطلب</button>
+   </form>
+   <div class="toast" id="orderResult"></div>
+   <p class="hint">هذه واجهة عرض أولية. لن يتم خصم رصيد أو إرسال طلب تلقائياً قبل ربط النظام بالخادم ومزود الخدمة.</p>
+  </div>
+  <div class="card">
+   <h3>تجربة طلب واضحة</h3>
+   <div class="feature"><span class="check">✦</span><div><b>اختر الخدمة</b><p class="hint">حدد المنصة ونوع الخدمة والكمية.</p></div></div>
+   <div class="feature"><span class="check">✦</span><div><b>راجع التفاصيل</b><p class="hint">تأكد من الرابط والكمية قبل الإرسال.</p></div></div>
+   <div class="feature"><span class="check">✦</span><div><b>تواصل مع المتجر</b><p class="hint">أرسل الطلب عبر واتساب للاستفسار والتأكيد.</p></div></div>
+  </div>
+ </div>
+</section>
+<section class="section wrap" id="wallet">
+ <div class="heading"><h2>المحفظة وطرق الشحن</h2><p>طرق الدفع المتاحة يحددها المتجر عند تفعيلها</p></div>
+ <div class="wallet">
+  <div class="card"><div class="socialicon">$</div><h3>رصيد بالدولار</h3><p>إضافة رصيد للمحفظة بعد مراجعة إثبات الدفع واعتماده من الإدارة.</p><div class="amount">USD $</div></div>
+  <div class="card"><div class="socialicon">▣</div><h3>رصيد ليبيانا</h3><p>إرسال طلب شحن رصيد ليبيانا أو استخدام طريقة الدفع التي يعلنها المتجر.</p><div class="amount">Libyana</div></div>
+ </div>
+ <p class="hint" style="text-align:center;margin-top:12px">لا ترسل كلمة مرور حسابات التواصل الاجتماعي أو بيانات بطاقات الدفع.</p>
+</section>
+<section class="section wrap" id="contact">
+ <div class="card" style="text-align:center">
+  <h2>تحتاج مساعدة؟</h2><p class="hint">تواصل مع محمد ستور للاستفسار عن الخدمات والأسعار.</p>
+  <a class="btn" href="https://wa.me/218920621049" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">♛ محمد ستور · MOHAMMED STORE<br><span style="display:block;margin-top:8px">© 2026 جميع الحقوق محفوظة</span></div></footer>
+<script>
+document.getElementById('orderForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const q=Number(document.getElementById('quantity').value);
+ const link=document.getElementById('link').value.trim();
+ if(!Number.isInteger(q)||q<1){alert('أدخل كمية صحيحة');return}
+ if(!/^https?:\/\//i.test(link)){alert('أدخل رابطاً يبدأ بـ https://');return}
+ const p=document.getElementById('platform').value;
+ const s=document.getElementById('service').value;
+ const msg=`طلب جديد من محمد ستور\nالمنصة: ${p}\nالخدمة: ${s}\nالكمية: ${q}\nالرابط: ${link}\nيرجى تأكيد السعر والتوفر.`;
+ const box=document.getElementById('orderResult');
+ box.style.display='block';
+ box.textContent='تم تجهيز تفاصيل طلبك. اضغط الزر أدناه لإرسالها إلى واتساب.';
+ const a=document.createElement('a');a.className='btn';a.style.marginTop='10px';a.textContent='إرسال الطلب عبر واتساب';a.href='https://wa.me/218920621049?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';
+ box.appendChild(document.createElement('br'));box.appendChild(a);
+});
+</script>
+</body>
+</html>
